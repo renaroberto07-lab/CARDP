@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Douce Lune | Cardápio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--verde:#414b3b;
+--verde2:#414b3b;
+--ouro:#d4af37;
+--bg:#f7f7f7;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:var(--bg);
+color:#333;
+}
+
+header{
+background:var(--verde);
+color:white;
+padding:40px 20px;
+text-align:center;
+border-bottom:4px solid var(--ouro);
+}
+
+header h1{
+font-family:'Playfair Display',serif;
+font-size:38px;
+margin:0;
+}
+
+header p{opacity:.9}
+
+.info{
+background:white;
+max-width:1000px;
+margin:25px auto;
+padding:20px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:10px 20px 140px 20px;
+}
+
+.categoria{margin-top:40px}
+
+.categoria h2{
+font-family:'Playfair Display',serif;
+color:var(--verde);
+border-left:6px solid var(--ouro);
+padding-left:10px;
+}
+
+.item{
+background:white;
+border-radius:12px;
+padding:16px;
+margin-top:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 3px 10px rgba(0,0,0,0.06);
+}
+
+.texto{max-width:55%}
+
+.nome{
+font-weight:600;
+color:var(--verde);
+}
+
+.desc{
+font-size:13px;
+color:#666;
+margin-top:4px;
+}
+
+.preco{
+margin-top:6px;
+font-weight:600;
+color:var(--ouro);
+}
+
+img{
+width:85px;
+height:85px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.btnAdd{
+margin-top:8px;
+background:var(--verde);
+color:white;
+border:none;
+padding:6px 10px;
+border-radius:6px;
+cursor:pointer;
+font-size:12px;
+}
+
+.btnAdd:hover{background:var(--verde2)}
+
+.cart{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:white;
+border-top:3px solid var(--ouro);
+box-shadow:0 -4px 10px rgba(0,0,0,0.15);
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.cart button{
+background:var(--verde);
+color:white;
+border:none;
+padding:12px 18px;
+border-radius:8px;
+font-weight:600;
+cursor:pointer;
+}
+
+.cart button:hover{background:var(--verde2)}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+}
+
+.modalContent{
+background:white;
+padding:25px;
+border-radius:12px;
+width:90%;
+max-width:420px;
+max-height:80vh;
+overflow:auto;
+}
+
+.modalContent h3{
+margin-top:0;
+color:var(--verde);
+}
+
+.cartItem{
+display:flex;
+justify-content:space-between;
+margin-bottom:8px;
+}
+
+.qty{
+display:flex;
+align-items:center;
+gap:5px;
+}
+
+.qty button{padding:2px 8px}
+
+input,textarea{
+width:100%;
+padding:8px;
+margin-top:6px;
+border-radius:6px;
+border:1px solid #ccc;
+font-family:'Poppins'
+}
+
+.paymentOptions{
+margin-top:8px;
+}
+
+.paymentOptions label{
+display:block;
+margin-bottom:4px;
+}
+
+#trocoField{display:none}
+
+.finalBtn{
+margin-top:12px;
+width:100%;
+background:var(--verde);
+color:white;
+border:none;
+padding:12px;
+border-radius:8px;
+font-weight:600;
+}
+
+@media(max-width:700px){
+.texto{max-width:52%}
+img{width:70px;height:70px}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Douce Lune</h1>
+<p>Confeitaria • Cardápio Online</p>
+</header>
+
+<div class="info">
+<p><strong>Telefone:</strong> (21) 99546-1388</p>
+<p><strong>Endereço:</strong> Paulo Pires, 100 • Rio de Janeiro - RJ</p>
+</div>
+
+<div class="container">
+
+<div class="categoria">
+<h2>Bolos de Pote</h2>
+
+<div class="item">
+<div class="texto">
+<div class="nome">Bolo de Pote - Brigadeiro</div>
+<div class="desc">Bolo de chocolate com 3 camadas de brigadeiro.</div>
+<div class="preco">R$ 15</div>
+<button class="btnAdd" onclick="addItem('Bolo de Pote - Brigadeiro',15)">Adicionar</button>
+</div>
+<img src="brigadeiro.jpeg">
+</div>
+
+<div class="item">
+<div class="texto">
+<div class="nome">Bolo de Pote - Ninho com Brigadeiro</div>
+<div class="desc">Chocolate com creme de ninho e brigadeiro.</div>
+<div class="preco">R$ 15</div>
+<button class="btnAdd" onclick="addItem('Bolo de Pote - Ninho com Brigadeiro',15)">Adicionar</button>
+</div>
+<img src="ninho.jpeg">
+</div>
+
+<div class="item">
+<div class="texto">
+<div class="nome">Bolo de Pote - Limão</div>
+<div class="desc">Massa branca com creme de limão.</div>
+<div class="preco">R$ 15</div>
+<button class="btnAdd" onclick="addItem('Bolo de Pote - Limão',15)">Adicionar</button>
+</div>
+<img src="limao.png">
+</div>
+
+<div class="item">
+<div class="texto">
+<div class="nome">Bolo de Pote - Limão com Brigadeiro</div>
+<div class="desc">Limão com brigadeiro.</div>
+<div class="preco">R$ 15</div>
+<button class="btnAdd" onclick="addItem('Bolo de Pote - Limão com Brigadeiro',15)">Adicionar</button>
+</div>
+<img src="limao.png">
+</div>
+
+<div class="item">
+<div class="texto">
+<div class="nome">Bolo de Pote - Beijinho</div>
+<div class="desc">Massa branca com creme beijinho.</div>
+<div class="preco">R$ 15</div>
+<button class="btnAdd" onclick="addItem('Bolo de Pote - Beijinho',15)">Adicionar</button>
+</div>
+<img src="beijinho.png">
+</div>
+
+</div>
+
+<div class="categoria">
+<h2>Bolos Simples</h2>
+
+<div class="item">
+<div class="texto">
+<div class="nome">Bolo Massa Branca</div>
+<div class="preco">R$ 40</div>
+<button class="btnAdd" onclick="addItem('Bolo Massa Branca',40)">Adicionar</button>
+</div>
+<img src="massa-branca.jpeg">
+</div>
+
+<div class="item">
+<div class="texto">
+<div class="nome">Bolo de Chocolate Simples</div>
+<div class="preco">R$ 40</div>
+<button class="btnAdd" onclick="addItem('Bolo Chocolate Simples',40)">Adicionar</button>
+</div>
+<img src="chocolate.png">
+</div>
+
+<div class="item">
+<div class="texto">
+<div class="nome">Bolo de Cenoura</div>
+<div class="desc">Simples: R$40 • Cobertura: R$47,99</div>
+<button class="btnAdd" onclick="addItem('Bolo de Cenoura',40)">Adicionar</button>
+</div>
+<img src="cenoura.png">
+</div>
+
+</div>
+
+</div>
+
+<div class="cart">
+<div>
+<strong>Carrinho:</strong> <span id="cartCount">0</span>
+</div>
+<button onclick="openCart()">Ver Pedido</button>
+</div>
+
+<div class="modal" id="cartModal">
+<div class="modalContent">
+<h3>Seu Pedido</h3>
+<div id="cartItems"></div>
+
+<p><strong>Total: R$ <span id="total">0</span></strong></p>
+
+<label>Nome</label>
+<input id="nome">
+
+<label>Endereço</label>
+<textarea id="endereco"></textarea>
+
+<label>Forma de pagamento</label>
+<div class="paymentOptions">
+<label><input type="radio" name="pagamento" value="Dinheiro" onchange="checkPayment()"> Dinheiro</label>
+<label><input type="radio" name="pagamento" value="Pix" onchange="checkPayment()"> Pix</label>
+<label><input type="radio" name="pagamento" value="Cartão" onchange="checkPayment()"> Cartão</label>
+</div>
+
+<div id="trocoField">
+<label>Precisa de troco para quanto?</label>
+<input id="troco" placeholder="Ex: 100">
+</div>
+
+<button class="finalBtn" onclick="sendOrder()">Enviar Pedido no WhatsApp</button>
+</div>
+</div>
+
+<script>
+
+let cart={}
+
+function addItem(nome,preco){
+
+if(!cart[nome]){
+cart[nome]={preco:preco,qty:1}
+}else{
+cart[nome].qty++
+}
+
+updateCount()
+}
+
+function updateCount(){
+let total=0
+for(let item in cart){total+=cart[item].qty}
+document.getElementById('cartCount').innerText=total
+}
+
+function openCart(){
+
+let html=''
+let total=0
+
+for(let item in cart){
+let q=cart[item].qty
+let p=cart[item].preco
+
+html+=`<div class="cartItem">
+<div>${item}</div>
+<div class="qty">
+<button onclick="changeQty('${item}',-1)">-</button>
+${q}
+<button onclick="changeQty('${item}',1)">+</button>
+</div>
+</div>`
+
+total+=q*p
+}
+
+ document.getElementById('cartItems').innerHTML=html
+ document.getElementById('total').innerText=total
+ document.getElementById('cartModal').style.display='flex'
+}
+
+function changeQty(item,delta){
+cart[item].qty+=delta
+if(cart[item].qty<=0){delete cart[item]}
+openCart()
+updateCount()
+}
+
+function checkPayment(){
+let payment=document.querySelector('input[name="pagamento"]:checked')
+if(payment && payment.value==='Dinheiro'){
+document.getElementById('trocoField').style.display='block'
+}else{
+document.getElementById('trocoField').style.display='none'
+}
+}
+
+function sendOrder(){
+
+let nome=document.getElementById('nome').value
+let endereco=document.getElementById('endereco').value
+let pagamento=document.querySelector('input[name="pagamento"]:checked')
+let troco=document.getElementById('troco').value
+
+let message='Olá! Quero fazer um pedido:%0A%0A'
+
+let total=0
+
+for(let item in cart){
+let q=cart[item].qty
+let p=cart[item].preco
+message+=`• ${item} x${q} - R$${q*p}%0A`
+total+=q*p
+}
+
+message+=`%0ATotal: R$${total}%0A`
+message+=`%0ANome: ${nome}%0A`
+message+=`Endereço: ${endereco}%0A`
+
+if(pagamento){
+message+=`Pagamento: ${pagamento.value}%0A`
+}
+
+if(pagamento && pagamento.value==='Dinheiro' && troco){
+message+=`Troco para: R$${troco}%0A`
+}
+
+let phone='5521995461388'
+let url=`https://wa.me/${phone}?text=${message}`
+window.open(url,'_blank')
+}
+
+</script>
+<header>
+
+<img src="logo.png" style="width:120px;margin-bottom:10px;">
+
+<h1>Douce Lune</h1>
+<p>Confeitaria • Cardápio Online</p>
+
+</header>
+</body>
+</html>
